@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Annamalaiyar Thiruvoodal Annadhanam - Sacred Invitation</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts for Royal & Devotional South Indian Aesthetic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700;800&family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- QRCode.js for crisp, real UPI QR Code generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <style>
+    :root {
+      --crimson-deep: #68070b;
+      --crimson-rich: #990f15;
+      --gold-bright: #ffd966;
+      --gold-mid: #d49b27;
+      --gold-dark: #8c5d08;
+      --cream-parchment: #fdf4dc;
+      --cream-warm: #f7e4b2;
+      --wood-dark: #2c1208;
+      --wood-mid: #4a1f0d;
+      --saffron: #ff7b00;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Lora', serif;
+      background-color: #1c0805;
+      color: #2b1106;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .font-cinzel-dec {
+      font-family: 'Cinzel Decorative', serif;
+    }
+
+    .font-cinzel {
+      font-family: 'Cinzel', serif;
+    }
+
+    .font-playfair {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Gold metallic text effect */
+    .gold-text-gradient {
+      background: linear-gradient(180deg, #fff3b0 0%, #ffd24c 35%, #e09f1f 70%, #fff0a8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.75));
+    }
+
+    /* 3D Temple Door Overlay */
+    #temple-door-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      perspective: 1800px;
+      display: flex;
+      overflow: hidden;
+      background: radial-gradient(circle at center, rgba(255, 200, 80, 0.15) 0%, rgba(15, 4, 2, 0.95) 100%);
+      transition: opacity 1.1s ease, visibility 1.1s ease;
+    }
+
+    #temple-door-overlay.opened {
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .temple-door {
+      width: 50%;
+      height: 100%;
+      position: relative;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(22, 8, 3, 0.55) 0px,
+          rgba(58, 24, 10, 0.35) 14px,
+          rgba(34, 13, 5, 0.6) 28px
+        ),
+        linear-gradient(180deg, #3b1709 0%, #52210e 30%, #361407 70%, #240c04 100%);
+      border-top: 8px solid #b8811c;
+      border-bottom: 8px solid #b8811c;
+      box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.85);
+      transition: transform 2.1s cubic-bezier(0.25, 0.85, 0.25, 1);
+      transform-style: preserve-3d;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.25rem;
+    }
+
+    .door-left {
+      transform-origin: left center;
+      border-right: 4px solid #c99226;
+    }
+
+    .door-right {
+      transform-origin: right center;
+      border-left: 4px solid #c99226;
+    }
+
+    #temple-door-overlay.opening .door-left {
+      transform: rotateY(-108deg);
+    }
+
+    #temple-door-overlay.opening .door-right {
+      transform: rotateY(108deg);
+    }
+
+    /* Carved wooden door panels */
+    .door-panel {
+      border: 3px solid #a87419;
+      border-radius: 10px;
+      background: radial-gradient(circle at center, rgba(94, 40, 17, 0.65), rgba(34, 12, 4, 0.9));
+      box-shadow:
+        inset 0 0 18px rgba(0, 0, 0, 0.85),
+        0 0 10px rgba(212, 155, 39, 0.25);
+      position: relative;
+      flex: 1;
+      margin: 0.45rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Brass studs on temple doors */
+    .brass-stud {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fff2a6, #d4961e 55%, #694304 100%);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+      position: absolute;
+    }
+
+    /* Center Medallion & Prompt on Doors */
+    #door-center-emblem {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 60;
+      text-align: center;
+      width: 92%;
+      max-width: 420px;
+      cursor: pointer;
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    #temple-door-overlay {
+      cursor: pointer;
+    }
+
+    #temple-door-overlay.opening #door-center-emblem {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.85);
+      pointer-events: none;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% {
+        box-shadow: 0 0 18px rgba(255, 204, 77, 0.65), 0 0 36px rgba(255, 123, 0, 0.45);
+        transform: scale(1);
+      }
+      50% {
+        box-shadow: 0 0 28px rgba(255, 224, 120, 0.95), 0 0 52px rgba(255, 145, 0, 0.75);
+        transform: scale(1.03);
+      }
+    }
+
+    .glow-cta {
+      animation: pulseGlow 2.4s infinite ease-in-out;
+    }
+
+    /* Bell swing animation */
+    @keyframes bellSwing {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(14deg); }
+      40% { transform: rotate(-12deg); }
+      60% { transform: rotate(8deg); }
+      80% { transform: rotate(-5deg); }
+    }
+
+    .bell-ringing {
+      transform-origin: top center;
+      animation: bellSwing 1.4s ease-in-out;
+    }
+
+    /* Flickering Lamp Flame */
+    @keyframes flameFlicker {
+      0%, 100% { transform: scale(1) rotate(-1deg); opacity: 0.95; }
+      25% { transform: scale(1.08, 0.94) rotate(2deg); opacity: 1; }
+      50% { transform: scale(0.95, 1.07) rotate(-2deg); opacity: 0.9; }
+      75% { transform: scale(1.05, 0.96) rotate(1deg); opacity: 1; }
+    }
+
+    .lamp-flame {
+      transform-origin: bottom center;
+      animation: flameFlicker 1.6s infinite ease-in-out;
+    }
+
+    /* Divine Aura Halo */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .divine-halo {
+      animation: spinSlow 36s linear infinite;
+    }
+
+    /* Temple Pillar Styling */
+    .temple-pillar {
+      background: linear-gradient(
+        90deg,
+        #7d4e07 0%,
+        #d9a12b 18%,
+        #ffe382 45%,
+        #c78d1c 75%,
+        #693f04 100%
+      );
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Parchment Scroll Background */
+    .sacred-parchment {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 248, 224, 0.96), rgba(248, 226, 173, 0.95) 60%, rgba(235, 198, 126, 0.97) 100%);
+      box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.85),
+        inset 0 0 40px rgba(176, 118, 23, 0.35);
+    }
+
+    /* Sequential Reveal Transitions */
+    .reveal-step {
+      opacity: 0;
+      transform: translateY(28px) scale(0.98);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .reveal-step.revealed {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    /* Ornate Crimson Banner */
+    .crimson-arch-banner {
+      background: linear-gradient(180deg, #b5141b 0%, #7d090e 55%, #590408 100%);
+      border: 3px solid #f7cb59;
+      box-shadow:
+        0 8px 20px rgba(72, 5, 8, 0.45),
+        inset 0 2px 6px rgba(255, 225, 130, 0.45);
+    }
+
+    /* Golden Info Card */
+    .golden-detail-card {
+      background: linear-gradient(180deg, rgba(255, 251, 237, 0.9) 0%, rgba(250, 233, 187, 0.9) 100%);
+      border: 2.5px solid #c98e1e;
+      box-shadow:
+        0 6px 16px rgba(112, 69, 8, 0.16),
+        inset 0 0 0 3px rgba(255, 235, 168, 0.65);
+    }
+
+    /* Falling Petals Canvas */
+    #petals-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #240a05;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #b8811c;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-300 selection:text-red-950">
+
+  <!-- Falling Marigold & Jasmine Petals Canvas -->
+  <canvas id="petals-canvas"></canvas>
+
+  <!-- Floating Top Controls (Audio Toggle & Replay Door) -->
+  <div class="fixed top-3 right-3 z-40 flex items-center gap-2">
+    <button
+      id="sound-toggle-btn"
+      type="button"
+      title="Toggle Temple Bell & Devotional Music"
+      class="flex items-center gap-1.5 px-3 py-2 rounded-full bg-red-950/90 text-amber-200 border border-amber-400/70 shadow-lg text-xs sm:text-sm font-cinzel hover:bg-red-900 transition cursor-pointer"
+    >
+      <span id="sound-icon">🔔</span>
+      <span id="sound-label" class="hidden sm:inline">Sound On</span>
+    </button>
+
+    <button
+      id="replay-door-btn"
+      type="button"
+      title="Close & Replay Temple Door Opening"
+      class="hidden items-center gap-1.5 px-3 py-2 rounded-full bg-amber-950/90 text-amber-200 border border-amber-400/70 shadow-lg text-xs sm:text-sm font-cinzel hover:bg-amber-900 transition cursor-pointer"
+    >
+      <span>🚪</span>
+      <span class="hidden sm:inline">Replay Doors</span>
+    </button>
+  </div>
+
+  <!-- =========================================================
+       1. INTERACTIVE 3D SOUTH INDIAN TEMPLE DOORS OVERLAY
+  ========================================================== -->
+  <div id="temple-door-overlay" aria-label="Temple Doors Entrance">
+    <!-- Left Temple Door -->
+    <div class="temple-door door-left">
+      <!-- Top Carved Panel with Brass Bell -->
+      <div class="door-panel">
+        <span class="brass-stud top-2.5 left-2.5"></span>
+        <span class="brass-stud top-2.5 right-2.5"></span>
+        <span class="brass-stud bottom-2.5 left-2.5"></span>
+        <span class="brass-stud bottom-2.5 right-2.5"></span>
+        <!-- Hanging Temple Bell SVG -->
+        <svg id="left-bell" class="w-16 h-20 sm:w-20 sm:h-24 drop-shadow-lg" viewBox="0 0 100 120">
+          <defs>
+            <linearGradient id="brassGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#8c5808" />
+              <stop offset="40%" stop-color="#ffe07d" />
+              <stop offset="75%" stop-color="#c98916" />
+              <stop offset="100%" stop-color="#6e4204" />
+            </linearGradient>
+          </defs>
+          <line x1="50" y1="0" x2="50" y2="20" stroke="#ffd25a" stroke-width="4" />
+          <circle cx="50" cy="22" r="7" fill="url(#brassGrad1)" />
+          <path d="M30 48 C30 28, 70 28, 70 48 L78 82 C80 88, 20 88, 22 82 Z" fill="url(#brassGrad1)" stroke="#5c3602" stroke-width="2" />
+          <ellipse cx="50" cy="84" rx="29" ry="6" fill="#704404" />
+          <circle cx="50" cy="91" r="6" fill="#ffd966" />
+        </svg>
+      </div>
+
+      <!-- Middle Lotus Mandala Panel -->
+      <div class="door-panel">
+        <span class="brass-stud top-2.5 left-2.5"></span>
+        <span class="brass-stud top-2.5 right-2.5"></span>
+        <span class="brass-stud bottom-2.5 left-2.5"></span>
+        <span class="brass-stud bottom-2.5 right-2.5"></span>
+        <svg class="w-20 h-20 sm:w-28 sm:h-28 opacity-85" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="38" fill="none" stroke="#d49b27" stroke-width="2.5" stroke-dasharray="4 3" />
+          <circle cx="50" cy="50" r="26" fill="none" stroke="#ffd25a" stroke-width="2" />
+          <polygon points="50,14 60,40 86,50 60,60 50,86 40,60 14,50 40,40" fill="none" stroke="#e5aa2b" stroke-width="2" />
+          <circle cx="50" cy="50" r="9" fill="#d49b27" />
+        </svg>
+      </div>
+
+      <!-- Bottom Panel -->
+      <div class="door-panel">
+        <span class="brass-stud top-2.5 left-2.5"></span>
+        <span class="brass-stud top-2.5 right-2.5"></span>
+        <span class="brass-stud bottom-2.5 left-2.5"></span>
+        <span class="brass-stud bottom-2.5 right-2.5"></span>
+        <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-full border-2 border-amber-500/70 flex items-center justify-center">
+          <div class="w-6 h-6 rounded-full bg-gradient-to-br from-amber-300 to-amber-700 shadow-inner"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Temple Door -->
+    <div class="temple-door door-right">
+      <!-- Top Carved Panel with Brass Bell -->
+      <div class="door-panel">
+        <span class="brass-stud top-2.5 left-2.5"></span>
+        <span class="brass-stud top-2.5 right-2.5"></span>
+        <span class="brass-stud bottom-2.5 left-2.5"></span>
+        <span class="brass-stud bottom-2.5 right-2.5"></span>
+        <svg id="right-bell" class="w-16 h-20 sm:w-20 sm:h-24 drop-shadow-lg" viewBox="0 0 100 120">
+          <line x1="50" y1="0" x2="50" y2="20" stroke="#ffd25a" stroke-width="4" />
+          <circle cx="50" cy="22" r="7" fill="url(#brassGrad1)" />
+          <path d="M30 48 C30 28, 70 28, 70 48 L78 82 C80 88, 20 88, 22 82 Z" fill="url(#brassGrad1)" stroke="#5c3602" stroke-width="2" />
+          <ellipse cx="50" cy="84" rx="29" ry="6" fill="#704404" />
+          <circle cx="50" cy="91" r="6" fill="#ffd966" />
+        </svg>
+      </div>
+
+      <!-- Middle Lotus Mandala Panel -->
+      <div class="door-panel">
+        <span class="brass-stud top-2.5 left-2.5"></span>
+        <span class="brass-stud top-2.5 right-2.5"></span>
+        <span class="brass-stud bottom-2.5 left-2.5"></span>
+        <span class="brass-stud bottom-2.5 right-2.5"></span>
+        <svg class="w-20 h-20 sm:w-28 sm:h-28 opacity-85" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="38" fill="none" stroke="#d49b27" stroke-width="2.5" stroke-dasharray="4 3" />
+          <circle cx="50" cy="50" r="26" fill="none" stroke="#ffd25a" stroke-width="2" />
+          <polygon points="50,14 60,40 86,50 60,60 50,86 40,60 14,50 40,40" fill="none" stroke="#e5aa2b" stroke-width="2" />
+          <circle cx="50" cy="50" r="9" fill="#d49b27" />
+        </svg>
+      </div>
+
+      <!-- Bottom Panel -->
+      <div class="door-panel">
+        <span class="brass-stud top-2.5 left-2.5"></span>
+        <span class="brass-stud top-2.5 right-2.5"></span>
+        <span class="brass-stud bottom-2.5 left-2.5"></span>
+        <span class="brass-stud bottom-2.5 right-2.5"></span>
+        <div class="w-12 h-12 sm:w-16 sm:h-16 rounded-full border-2 border-amber-500/70 flex items-center justify-center">
+          <div class="w-6 h-6 rounded-full bg-gradient-to-br from-amber-300 to-amber-700 shadow-inner"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Center Sacred Latch & Action Button -->
+    <div id="door-center-emblem" role="button" tabindex="0" aria-label="Om Arunachaleshwaraya - Open Temple Doors">
+      <div class="glow-cta mx-auto mb-4 w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-gradient-to-b from-red-900 via-red-950 to-amber-950 border-4 border-amber-400 shadow-2xl flex flex-col items-center justify-center relative transition-transform duration-300 hover:scale-105 active:scale-95">
+        <!-- Sacred Thiruvannamalai Deepam Emblem -->
+        <svg class="w-16 h-16 sm:w-20 sm:h-20" viewBox="0 0 100 100">
+          <!-- Flame -->
+          <path class="lamp-flame" d="M50 10 C60 26, 63 38, 50 48 C37 38, 40 26, 50 10 Z" fill="#ffae00" />
+          <path class="lamp-flame" d="M50 18 C55 28, 57 35, 50 43 C43 35, 45 28, 50 18 Z" fill="#fff5b8" />
+          <!-- Deepam Bowl -->
+          <path d="M24 52 Q50 66 76 52 L68 68 Q50 76 32 68 Z" fill="#ffd24c" stroke="#8a5605" stroke-width="2" />
+          <!-- Pedestal -->
+          <rect x="44" y="68" width="12" height="14" fill="#e09f1f" />
+          <ellipse cx="50" cy="84" rx="22" ry="5" fill="#ffd24c" />
+        </svg>
+      </div>
+
+      <h2 class="font-cinzel-dec font-black text-base sm:text-xl md:text-2xl tracking-[0.14em] uppercase gold-text-gradient drop-shadow-[0_3px_6px_rgba(0,0,0,0.95)] px-2">
+        OM ARUNACHALESHWARAYA
+      </h2>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       2. MAIN SACRED INVITATION SCROLL (INSIDE THE TEMPLE)
+  ========================================================== -->
+  <main class="relative min-h-screen py-4 px-2 sm:py-8 sm:px-4 flex justify-center items-start bg-[radial-gradient(ellipse_at_top,_#4a120a_0%,_#1e0704_70%,_#120302_100%)]">
+    
+    <!-- Outer Temple Frame with Golden Pillars -->
+    <div class="relative w-full max-w-3xl rounded-2xl overflow-hidden shadow-2xl border-4 border-amber-500/80 sacred-parchment">
+      
+      <!-- Left & Right Golden Temple Pillars (Decorative Columns) -->
+      <div class="hidden sm:block temple-pillar w-5 md:w-7 absolute top-0 bottom-0 left-0 z-20 border-r border-amber-900/40"></div>
+      <div class="hidden sm:block temple-pillar w-5 md:w-7 absolute top-0 bottom-0 right-0 z-20 border-l border-amber-900/40"></div>
+
+      <!-- Top Temple Arch & Toranam (Mango Leaves & Marigold Garland) -->
+      <div class="relative w-full bg-gradient-to-b from-red-950 via-red-900 to-amber-900/20 pt-3 pb-2 px-3 sm:px-10 border-b-2 border-amber-500/60">
+        <!-- Decorative SVG Toranam Garland -->
+        <svg class="w-full h-10 sm:h-12" viewBox="0 0 600 50" preserveAspectRatio="none">
+          <path d="M0,5 Q150,42 300,10 Q450,42 600,5" fill="none" stroke="#ffd24c" stroke-width="4" />
+          <path d="M0,10 Q150,46 300,14 Q450,46 600,10" fill="none" stroke="#ff7b00" stroke-width="3" stroke-dasharray="8 6" />
+          <!-- Mango leaves along the garland -->
+          <g fill="#2e7d32" stroke="#a5d6a7" stroke-width="1">
+            <path d="M60,22 Q55,38 62,45 Q69,38 64,22 Z" />
+            <path d="M120,28 Q115,44 122,50 Q129,44 124,28 Z" />
+            <path d="M180,25 Q175,41 182,48 Q189,41 184,25 Z" />
+            <path d="M240,18 Q235,34 242,41 Q249,34 244,18 Z" />
+            <path d="M360,18 Q355,34 362,41 Q369,34 364,18 Z" />
+            <path d="M420,25 Q415,41 422,48 Q429,41 424,25 Z" />
+            <path d="M480,28 Q475,44 482,50 Q489,44 484,28 Z" />
+            <path d="M540,22 Q535,38 542,45 Q549,38 544,22 Z" />
+          </g>
+          <!-- Center Auspicious Emblem -->
+          <circle cx="300" cy="14" r="10" fill="#ffd24c" stroke="#7d090e" stroke-width="2" />
+          <circle cx="300" cy="14" r="4" fill="#990f15" />
+        </svg>
+      </div>
+
+      <!-- Content Container Inside Pillars -->
+      <div class="relative px-4 py-6 sm:px-12 sm:py-8 space-y-7 z-10">
+
+        <!-- =====================================================
+             STEP 1: DIVINE HEADER, DEITY EMBLEM & EVENT BANNER
+        ====================================================== -->
+        <section id="step-1" class="reveal-step text-center space-y-4">
+          <!-- Divine Sanctum Illustration: Lord Annamalaiyar & Goddess Unnamalai Amman with Flickering Kuthuvilakku Lamps -->
+          <div class="relative mx-auto max-w-lg rounded-2xl p-4 sm:p-5 bg-gradient-to-b from-[#3b080a] via-[#5c0d11] to-[#2e0507] border-2 border-amber-400 shadow-xl overflow-hidden">
+            <!-- Subtle Gopuram Silhouette Background -->
+            <div class="absolute inset-0 opacity-15 pointer-events-none flex items-end justify-center">
+              <svg class="w-full h-36" viewBox="0 0 400 120" preserveAspectRatio="none">
+                <polygon points="160,120 175,30 225,30 240,120" fill="#ffd966" />
+                <rect x="172" y="22" width="56" height="8" rx="3" fill="#ffd966" />
+                <polygon points="70,120 82,55 118,55 130,120" fill="#ffd966" />
+                <polygon points="270,120 282,55 318,55 330,120" fill="#ffd966" />
+              </svg>
+            </div>
+
+            <div class="relative z-10 flex items-center justify-between gap-2 sm:gap-4">
+              <!-- Left Kuthuvilakku (Traditional Brass Standing Lamp) -->
+              <div class="flex flex-col items-center">
+                <svg class="w-10 h-24 sm:w-12 sm:h-28" viewBox="0 0 60 140">
+                  <!-- Flame -->
+                  <path class="lamp-flame" d="M30 8 C37 20, 39 29, 30 36 C21 29, 23 20, 30 8 Z" fill="#ff9d00" />
+                  <path class="lamp-flame" d="M30 14 C34 22, 35 27, 30 33 C25 27, 26 22, 30 14 Z" fill="#fff7bd" />
+                  <!-- Lamp Top & Oil Bowl -->
+                  <polygon points="30,36 25,44 35,44" fill="#ffd24c" />
+                  <path d="M12 46 Q30 58 48 46 L42 56 Q30 62 18 56 Z" fill="#f7c034" />
+                  <!-- Stem -->
+                  <rect x="27" y="56" width="6" height="62" fill="#d99a1e" />
+                  <circle cx="30" cy="76" r="6" fill="#ffd24c" />
+                  <circle cx="30" cy="98" r="5" fill="#ffd24c" />
+                  <!-- Base -->
+                  <path d="M14 128 Q30 116 46 128 Z" fill="#f7c034" />
+                  <rect x="10" y="128" width="40" height="5" rx="2" fill="#b87c0e" />
+                </svg>
+              </div>
+
+              <!-- Center Sacred Deities Emblem (Annamalaiyar Lingam & Unnamalai Amman Motif) -->
+              <div class="flex-1 flex flex-col items-center">
+                <p class="text-[11px] sm:text-xs font-cinzel tracking-[0.22em] text-amber-300 uppercase mb-2">
+                  ॐ Arulmigu Annamalaiyar Unnamalai Amman Sametha ॐ
+                </p>
+
+                <div class="relative flex items-center justify-center gap-4 sm:gap-7 py-2">
+                  <!-- Rotating Subtle Divine Halo -->
+                  <div class="divine-halo absolute w-36 h-36 sm:w-44 sm:h-44 rounded-full border border-dashed border-amber-400/35 pointer-events-none"></div>
+
+                  <!-- Lord Annamalaiyar (Sacred Lingam with Tripundra & Garland) -->
+                  <div class="flex flex-col items-center">
+                    <svg class="w-20 h-24 sm:w-24 sm:h-28 drop-shadow-[0_0_12px_rgba(255,210,76,0.45)]" viewBox="0 0 100 120">
+                      <!-- Naga / Prabhavali Arch -->
+                      <path d="M22 95 L22 45 C22 18, 78 18, 78 45 L78 95" fill="none" stroke="#ffd24c" stroke-width="4" />
+                      <!-- Sacred Lingam -->
+                      <path d="M35 88 L35 46 C35 28, 65 28, 65 46 L65 88 Z" fill="#29150e" stroke="#f7c034" stroke-width="2.5" />
+                      <!-- Thiruneeru (Three Horizontal Sacred Ash Lines) & Kumkum -->
+                      <line x1="40" y1="45" x2="60" y2="45" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" />
+                      <line x1="40" y1="50" x2="60" y2="50" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" />
+                      <line x1="40" y1="55" x2="60" y2="55" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" />
+                      <circle cx="50" cy="50" r="2.8" fill="#e51c23" />
+                      <!-- Flower Garland -->
+                      <path d="M33 58 Q50 86 67 58" fill="none" stroke="#ff6f00" stroke-width="4" stroke-dasharray="4 2" />
+                      <path d="M31 62 Q50 93 69 62" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-dasharray="3 2" />
+                      <!-- Avudaiyar Base -->
+                      <ellipse cx="50" cy="92" rx="34" ry="8" fill="#d99a1e" stroke="#fff0a8" stroke-width="1.5" />
+                    </svg>
+                    <span class="text-[10px] sm:text-xs font-cinzel text-amber-200 mt-1">Sri Annamalaiyar</span>
+                  </div>
+
+                  <!-- Goddess Unnamalai Amman (Golden Sanctum Arch & Lotus Motif) -->
+                  <div class="flex flex-col items-center">
+                    <svg class="w-20 h-24 sm:w-24 sm:h-28 drop-shadow-[0_0_12px_rgba(255,210,76,0.45)]" viewBox="0 0 100 120">
+                      <!-- Ornate Thiruvachi Arch -->
+                      <path d="M22 95 L22 44 C22 16, 78 16, 78 44 L78 95" fill="none" stroke="#ffd24c" stroke-width="4" />
+                      <circle cx="50" cy="18" r="5" fill="#ff7b00" stroke="#ffd24c" stroke-width="1.5" />
+                      <!-- Stylized Devi Silhouette in Gold & Crimson -->
+                      <polygon points="50,28 44,40 56,40" fill="#ffd24c" />
+                      <circle cx="50" cy="45" r="7" fill="#f7c034" />
+                      <path d="M37 88 L42 54 L58 54 L63 88 Z" fill="#b5141b" stroke="#ffd24c" stroke-width="2" />
+                      <!-- Garland -->
+                      <path d="M39 54 Q50 82 61 54" fill="none" stroke="#4caf50" stroke-width="3.5" stroke-dasharray="3 2" />
+                      <path d="M37 57 Q50 87 63 57" fill="none" stroke="#fff59d" stroke-width="3" stroke-dasharray="3 2" />
+                      <!-- Lotus Pedestal -->
+                      <ellipse cx="50" cy="92" rx="30" ry="7" fill="#d99a1e" stroke="#fff0a8" stroke-width="1.5" />
+                    </svg>
+                    <span class="text-[10px] sm:text-xs font-cinzel text-amber-200 mt-1">Sri Unnamalai Amman</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Kuthuvilakku Lamp -->
+              <div class="flex flex-col items-center">
+                <svg class="w-10 h-24 sm:w-12 sm:h-28" viewBox="0 0 60 140">
+                  <path class="lamp-flame" d="M30 8 C37 20, 39 29, 30 36 C21 29, 23 20, 30 8 Z" fill="#ff9d00" />
+                  <path class="lamp-flame" d="M30 14 C34 22, 35 27, 30 33 C25 27, 26 22, 30 14 Z" fill="#fff7bd" />
+                  <polygon points="30,36 25,44 35,44" fill="#ffd24c" />
+                  <path d="M12 46 Q30 58 48 46 L42 56 Q30 62 18 56 Z" fill="#f7c034" />
+                  <rect x="27" y="56" width="6" height="62" fill="#d99a1e" />
+                  <circle cx="30" cy="76" r="6" fill="#ffd24c" />
+                  <circle cx="30" cy="98" r="5" fill="#ffd24c" />
+                  <path d="M14 128 Q30 116 46 128 Z" fill="#f7c034" />
+                  <rect x="10" y="128" width="40" height="5" rx="2" fill="#b87c0e" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ornate Crimson & Gold Event Title Banner -->
+          <div class="crimson-arch-banner rounded-3xl px-4 py-5 sm:px-8 sm:py-6 relative">
+            <p class="font-cinzel font-bold text-amber-100 text-sm sm:text-lg tracking-[0.16em] uppercase mb-1 drop-shadow">
+              ANNAMALAIYAR THIRUVOODAL
+            </p>
+            <h1 class="font-cinzel-dec font-black text-3xl sm:text-5xl md:text-[3.35rem] tracking-wide gold-text-gradient leading-tight">
+              ANNADHANAM
+            </h1>
+          </div>
+
+          <!-- Ribbon: You Are Warmly Invited... -->
+          <div class="inline-block relative -mt-2">
+            <div class="bg-gradient-to-r from-red-950 via-red-800 to-red-950 text-amber-100 font-playfair italic font-semibold text-base sm:text-xl px-8 py-2 rounded-full border-2 border-amber-400 shadow-md">
+              You Are Warmly Invited...
+            </div>
+          </div>
+        </section>
+
+        <!-- Ornamental Divider -->
+        <div class="flex items-center justify-center gap-3 opacity-80">
+          <span class="h-[1.5px] flex-1 bg-gradient-to-r from-transparent via-amber-700 to-amber-700"></span>
+          <span class="text-amber-800 text-lg">❖ ॐ ❖</span>
+          <span class="h-[1.5px] flex-1 bg-gradient-to-l from-transparent via-amber-700 to-amber-700"></span>
+        </div>
+
+        <!-- =====================================================
+             STEP 2: SACRED INVITATION MESSAGE
+        ====================================================== -->
+        <section id="step-2" class="reveal-step text-center px-2 sm:px-6">
+          <div class="relative py-4 px-4 sm:px-7 rounded-2xl bg-amber-50/60 border border-amber-600/30 shadow-inner">
+            <p class="font-lora font-semibold text-[#2d1206] text-base sm:text-xl leading-relaxed sm:leading-loose">
+              “On the occasion of the Thiruvoodal festival of
+              <span class="text-red-900 font-bold">Arulmigu Annamalaiyar of Thiruvannamalai</span>,
+              we humbly request everyone to join this sacred
+              <span class="text-red-900 font-bold">Annadhanam</span> with devotion,
+              and to depart joyfully, having received the Lord’s grace and the blessings of Annadhanam.”
+            </p>
+          </div>
+        </section>
+
+        <!-- =====================================================
+             STEP 3: DATE & PLACE CARDS (WITH CALENDAR & MAP ACTIONS)
+        ====================================================== -->
+        <section id="step-3" class="reveal-step">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+            
+            <!-- Date Card -->
+            <div class="golden-detail-card rounded-2xl p-5 flex flex-col justify-between items-center text-center transition hover:shadow-lg">
+              <div class="flex items-center gap-3.5 mb-3">
+                <div class="w-12 h-12 rounded-xl bg-red-900 text-amber-200 flex items-center justify-center shrink-0 border border-amber-400 shadow">
+                  <!-- Calendar Icon -->
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                  </svg>
+                </div>
+                <div class="text-left">
+                  <span class="block text-xs font-cinzel font-bold uppercase tracking-wider text-red-900">
+                    Auspicious Date :
+                  </span>
+                  <p class="font-playfair font-bold text-lg sm:text-xl text-[#2b1005]">
+                    January 15, 2027
+                  </p>
+                  <p class="text-sm font-semibold text-amber-900">(Friday)</p>
+                </div>
+              </div>
+
+              <button
+                id="add-calendar-btn"
+                type="button"
+                class="mt-2 w-full py-2 px-4 rounded-xl bg-amber-900/10 hover:bg-amber-900/20 text-red-950 border border-amber-700/40 font-cinzel font-bold text-xs tracking-wider uppercase flex items-center justify-center gap-2 transition cursor-pointer"
+              >
+                <span>📅</span> Add to Calendar (.ics)
+              </button>
+            </div>
+
+            <!-- Place Card -->
+            <div class="golden-detail-card rounded-2xl p-5 flex flex-col justify-between items-center text-center transition hover:shadow-lg">
+              <div class="flex items-center gap-3.5 mb-3">
+                <div class="w-12 h-12 rounded-xl bg-red-900 text-amber-200 flex items-center justify-center shrink-0 border border-amber-400 shadow">
+                  <!-- Location Pin Icon -->
+                  <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/>
+                  </svg>
+                </div>
+                <div class="text-left">
+                  <span class="block text-xs font-cinzel font-bold uppercase tracking-wider text-red-900">
+                    Sacred Venue :
+                  </span>
+                  <p class="font-playfair font-bold text-lg sm:text-xl text-[#2b1005]">
+                    Sadhu Sanyasi Mutt,
+                  </p>
+                  <p class="text-sm font-semibold text-amber-900">Thiruvannamalai</p>
+                </div>
+              </div>
+
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Sadhu+Sanyasi+Mutt+Thiruvannamalai"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-2 w-full py-2 px-4 rounded-xl bg-amber-900/10 hover:bg-amber-900/20 text-red-950 border border-amber-700/40 font-cinzel font-bold text-xs tracking-wider uppercase flex items-center justify-center gap-2 transition"
+              >
+                <span>📍</span> View on Google Maps
+              </a>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- =====================================================
+             STEP 4: CALL TO DEVOTEES & TRADITIONAL ANNADHANAM MOTIF
+        ====================================================== -->
+        <section id="step-4" class="reveal-step text-center space-y-4">
+          <div class="mx-auto max-w-xl rounded-full bg-gradient-to-r from-[#68070b] via-[#9e1117] to-[#68070b] border-[3px] border-amber-400 px-6 py-4 shadow-xl">
+            <p class="font-playfair font-bold text-amber-100 text-base sm:text-xl tracking-wide leading-snug">
+              All who wish to offer Annadhanam,<br class="sm:hidden" /> please come! Come!!
+            </p>
+          </div>
+
+          <!-- Traditional Banana Leaf Feast & Brass Vessel Motif -->
+          <div class="flex items-center justify-center gap-4 pt-1">
+            <svg class="w-44 h-16 sm:w-56 sm:h-20" viewBox="0 0 240 80">
+              <!-- Banana Leaf -->
+              <path d="M15 55 Q120 22 225 45 Q185 72 25 65 Z" fill="#2e7d32" stroke="#1b5e20" stroke-width="2" />
+              <path d="M18 56 Q120 38 220 46" fill="none" stroke="#81c784" stroke-width="1.5" />
+              <!-- Steamed Rice Mound -->
+              <ellipse cx="135" cy="52" rx="28" ry="11" fill="#fffdf5" stroke="#e0d6c3" stroke-width="1" />
+              <!-- Traditional Side Offerings -->
+              <circle cx="95" cy="48" r="7" fill="#ff9800" />
+              <circle cx="110" cy="43" r="6" fill="#fdd835" />
+              <circle cx="168" cy="48" r="6" fill="#d84315" />
+              <!-- Brass Annadhanam Vessel on Left -->
+              <path d="M22 26 L56 26 L52 50 Q39 56 26 50 Z" fill="#d99a1e" stroke="#6e4204" stroke-width="1.5" />
+              <ellipse cx="39" cy="26" rx="17" ry="4" fill="#ffe07d" />
+              <!-- Hibiscus & Jasmine Flower Accent -->
+              <circle cx="66" cy="58" r="6" fill="#e53935" />
+              <circle cx="66" cy="58" r="2" fill="#ffd54f" />
+              <circle cx="77" cy="61" r="4.5" fill="#ffffff" />
+            </svg>
+          </div>
+        </section>
+
+        <!-- =====================================================
+             STEP 5: ANNADHANAM SEVA – UPI DONATION SCANNER SECTION
+        ====================================================== -->
+        <section id="step-5" class="reveal-step pt-2">
+          <div class="rounded-2xl border-[3px] border-amber-500 bg-gradient-to-b from-[#fffaf0] via-[#fdf0d0] to-[#f7dfa4] p-5 sm:p-7 shadow-xl text-center relative overflow-hidden">
+            
+            <!-- Corner Decorative Flourishes -->
+            <div class="text-amber-700 font-cinzel text-xs tracking-[0.25em] uppercase mb-1">
+              ❖ Sacred Offering ❖
+            </div>
+
+            <h2 class="font-cinzel-dec font-bold text-xl sm:text-2xl text-red-950 mb-2">
+              Annadhanam Seva – Support the Sacred Offering
+            </h2>
+
+            <p class="font-lora text-sm sm:text-base text-[#3b1909] max-w-lg mx-auto mb-5 leading-relaxed">
+              Devotees who are interested to donate towards this sacred Annadhanam can contribute using the UPI scanner below. Every contribution helps serve blessed food to devotees.
+            </p>
+
+            <!-- QR Scanner Card -->
+            <div class="mx-auto max-w-xs bg-white rounded-2xl p-4 border-2 border-amber-500 shadow-lg flex flex-col items-center">
+              <div class="flex items-center gap-1.5 text-xs font-cinzel font-bold text-red-900 uppercase tracking-wider mb-2">
+                <span>Scan & Pay via Any UPI App</span>
+              </div>
+
+              <!-- Dynamic QR Code Container OR Custom Uploaded QR Image -->
+              <div id="qr-display-wrapper" class="w-48 h-48 sm:w-52 sm:h-52 flex items-center justify-center p-2 bg-white rounded-xl border border-amber-200 shadow-inner">
+                <div id="qrcode-canvas"></div>
+                <img id="custom-qr-img" src="" alt="Custom UPI QR Code" class="hidden w-full h-full object-contain rounded-lg" />
+              </div>
+
+              <!-- UPI ID Display & Copy Button -->
+              <div class="mt-3 w-full">
+                <div class="flex items-center justify-between gap-2 bg-amber-50 border border-amber-300 rounded-xl px-3 py-2">
+                  <span id="upi-id-text" class="text-xs sm:text-sm font-mono font-bold text-red-950 truncate">
+                    annadhanam.tvm@upi
+                  </span>
+                  <button
+                    id="copy-upi-btn"
+                    type="button"
+                    class="shrink-0 px-2.5 py-1 rounded-lg bg-red-900 hover:bg-red-800 text-amber-100 text-xs font-cinzel font-semibold transition cursor-pointer"
+                  >
+                    Copy
+                  </button>
+                </div>
+                <p id="copy-feedback" class="text-xs text-emerald-700 font-semibold mt-1 h-4"></p>
+              </div>
+
+              <!-- Supported UPI Apps Badges -->
+              <div class="mt-2 flex flex-wrap items-center justify-center gap-1.5 text-[11px] font-semibold text-stone-700">
+                <span class="px-2 py-0.5 rounded-full bg-stone-100 border border-stone-300">GPay</span>
+                <span class="px-2 py-0.5 rounded-full bg-stone-100 border border-stone-300">PhonePe</span>
+                <span class="px-2 py-0.5 rounded-full bg-stone-100 border border-stone-300">Paytm</span>
+                <span class="px-2 py-0.5 rounded-full bg-stone-100 border border-stone-300">BHIM UPI</span>
+              </div>
+            </div>
+
+            <!-- Organizer Customization Toggle (Edit UPI ID or Upload Real QR Image) -->
+            <div class="mt-4">
+              <button
+                id="toggle-upi-editor-btn"
+                type="button"
+                class="text-xs font-cinzel font-bold text-red-900 underline hover:text-red-700 transition cursor-pointer"
+              >
+                ⚙️ Organizer: Edit UPI ID or Upload Your QR Scanner Image
+              </button>
+
+              <div id="upi-editor-panel" class="hidden mt-3 mx-auto max-w-md bg-white/90 border border-amber-400 rounded-xl p-4 text-left space-y-3 shadow">
+                <div>
+                  <label for="upi-input" class="block text-xs font-cinzel font-bold text-red-950 mb-1">
+                    Enter Official UPI ID (updates QR automatically):
+                  </label>
+                  <div class="flex gap-2">
+                    <input
+                      id="upi-input"
+                      type="text"
+                      value="annadhanam.tvm@upi"
+                      placeholder="yourname@okaxis"
+                      class="flex-1 px-3 py-1.5 text-sm border border-amber-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    />
+                    <button
+                      id="update-upi-btn"
+                      type="button"
+                      class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-cinzel font-bold cursor-pointer"
+                    >
+                      Update QR
+                    </button>
+                  </div>
+                </div>
+
+                <div class="border-t border-amber-200 pt-2.5">
+                  <label for="qr-file-upload" class="block text-xs font-cinzel font-bold text-red-950 mb-1">
+                    Or Upload Your Own UPI QR Image:
+                  </label>
+                  <input
+                    id="qr-file-upload"
+                    type="file"
+                    accept="image/*"
+                    class="block w-full text-xs text-stone-700 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-cinzel file:font-bold file:bg-red-900 file:text-amber-100 hover:file:bg-red-800 cursor-pointer"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Manual Step-by-Step Control Bar (If user wants to click through steps manually) -->
+        <div id="step-controls-bar" class="text-center pt-2">
+          <button
+            id="reveal-next-btn"
+            type="button"
+            class="px-5 py-2.5 rounded-full bg-red-900 hover:bg-red-800 text-amber-100 border border-amber-400 font-cinzel font-bold text-xs sm:text-sm tracking-wider uppercase shadow-md transition cursor-pointer"
+          >
+            ✨ Reveal Next Detail (<span id="step-counter">1</span>/5)
+          </button>
+        </div>
+
+      </div>
+
+      <!-- =====================================================
+           BOTTOM ARUNACHALESWARAR TEMPLE GOPURAM & HILL SILHOUETTE
+      ====================================================== -->
+      <div class="relative w-full mt-4 pt-6 overflow-hidden">
+        <svg class="w-full h-28 sm:h-36 block" viewBox="0 0 800 160" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="skyGlow" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#f7dfa4" stop-opacity="0" />
+              <stop offset="100%" stop-color="#e3a84b" stop-opacity="0.45" />
+            </linearGradient>
+            <linearGradient id="hillGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#8c4a19" />
+              <stop offset="100%" stop-color="#4a1c08" />
+            </linearGradient>
+            <linearGradient id="gopuramGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#b87324" />
+              <stop offset="50%" stop-color="#7d4310" />
+              <stop offset="100%" stop-color="#3d1705" />
+            </linearGradient>
+          </defs>
+
+          <!-- Warm Sacred Horizon Glow -->
+          <rect x="0" y="0" width="800" height="160" fill="url(#skyGlow)" />
+
+          <!-- Sacred Arunachala Hill Silhouette -->
+          <path d="M0,160 L0,115 Q160,65 320,30 Q400,14 480,35 Q640,75 800,110 L800,160 Z" fill="url(#hillGrad)" opacity="0.65" />
+
+          <!-- Left Temple Gopuram -->
+          <g transform="translate(130, 55)">
+            <polygon points="20,105 32,25 68,25 80,105" fill="url(#gopuramGrad)" />
+            <rect x="29" y="18" width="42" height="7" rx="2" fill="#d99a1e" />
+            <line x1="36" y1="12" x2="36" y2="18" stroke="#ffd24c" stroke-width="2" />
+            <line x1="50" y1="10" x2="50" y2="18" stroke="#ffd24c" stroke-width="2" />
+            <line x1="64" y1="12" x2="64" y2="18" stroke="#ffd24c" stroke-width="2" />
+          </g>
+
+          <!-- Grand Rajagopuram on Right -->
+          <g transform="translate(550, 22)">
+            <polygon points="15,138 35,24 95,24 115,138" fill="url(#gopuramGrad)" />
+            <!-- Tiered Horizontal Mouldings -->
+            <line x1="32" y1="42" x2="98" y2="42" stroke="#f7c034" stroke-width="2" />
+            <line x1="29" y1="60" x2="101" y2="60" stroke="#f7c034" stroke-width="2" />
+            <line x1="26" y1="78" x2="104" y2="78" stroke="#f7c034" stroke-width="2" />
+            <line x1="22" y1="96" x2="108" y2="96" stroke="#f7c034" stroke-width="2" />
+            <line x1="19" y1="114" x2="111" y2="114" stroke="#f7c034" stroke-width="2" />
+            <!-- Kalasams on Top -->
+            <rect x="32" y="16" width="66" height="8" rx="3" fill="#e09f1f" />
+            <circle cx="42" cy="12" r="2.5" fill="#ffe07d" />
+            <circle cx="54" cy="11" r="2.5" fill="#ffe07d" />
+            <circle cx="65" cy="10" r="3" fill="#ffe07d" />
+            <circle cx="76" cy="11" r="2.5" fill="#ffe07d" />
+            <circle cx="88" cy="12" r="2.5" fill="#ffe07d" />
+          </g>
+
+          <!-- Temple Compound Wall & Palm Trees -->
+          <rect x="0" y="138" width="800" height="22" fill="#3b1506" />
+          <text x="400" y="153" text-anchor="middle" fill="#ffd966" font-family="Cinzel, serif" font-size="11" letter-spacing="3">
+            OM NAMAH SHIVAYA • THIRUVANNAMALAI
+          </text>
+        </svg>
+      </div>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       JAVASCRIPT: AUDIO CHIMES, 3D DOOR OPENING, SEQUENTIAL REVEAL,
+       FALLING PETALS & DYNAMIC UPI QR GENERATOR
+  ========================================================== -->
+  <script>
+    (function () {
+      // --- State Variables ---
+      let soundEnabled = true;
+      let audioCtx = null;
+      let doorsOpened = false;
+      let currentStep = 0;
+      const totalSteps = 5;
+      let revealTimer = null;
+      let isMusicPlaying = false;
+      let masterMusicGain = null;
+      let tanpuraNodes = [];
+      let melodyTimer = null;
+
+      // --- DOM Elements ---
+      const doorOverlay = document.getElementById('temple-door-overlay');
+      const doorCenterEmblem = document.getElementById('door-center-emblem');
+      const replayDoorBtn = document.getElementById('replay-door-btn');
+      const soundToggleBtn = document.getElementById('sound-toggle-btn');
+      const soundIcon = document.getElementById('sound-icon');
+      const soundLabel = document.getElementById('sound-label');
+      const leftBell = document.getElementById('left-bell');
+      const rightBell = document.getElementById('right-bell');
+      const revealNextBtn = document.getElementById('reveal-next-btn');
+      const stepCounter = document.getElementById('step-counter');
+      const stepControlsBar = document.getElementById('step-controls-bar');
+
+      // =========================================================
+      // 1. SYNTHESIZED TEMPLE BELLS & CALM DEVOTIONAL MUSIC
+      // =========================================================
+      function ensureAudioContext() {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+      }
+
+      // Synthesize a resonant bronze South Indian temple bell chime
+      function playTempleBellChime() {
+        if (!soundEnabled) return;
+        try {
+          ensureAudioContext();
+          const now = audioCtx.currentTime;
+          const partials = [
+            { freq: 523.25, gain: 0.22, decay: 2.8 },  // C5 fundamental
+            { freq: 1046.5, gain: 0.14, decay: 2.1 },  // C6 octave overtone
+            { freq: 1567.98, gain: 0.08, decay: 1.5 }, // G6 fifth shimmer
+            { freq: 2093.0, gain: 0.05, decay: 1.0 }   // C7 high bell ring
+          ];
+
+          partials.forEach((p) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(p.freq, now);
+
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.exponentialRampToValueAtTime(p.gain, now + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + p.decay);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + p.decay + 0.05);
+          });
+        } catch (e) {}
+      }
+
+      // Play a single soft, warm bansuri/veena devotional note
+      function playCalmDevotionalNote(freq, duration = 3.2, peakGain = 0.045) {
+        if (!soundEnabled || !isMusicPlaying || !audioCtx || !masterMusicGain) return;
+        try {
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const subOsc = audioCtx.createOscillator();
+          const noteGain = audioCtx.createGain();
+          const filter = audioCtx.createBiquadFilter();
+
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+
+          // Gentle octave warmth
+          subOsc.type = 'triangle';
+          subOsc.frequency.setValueAtTime(freq * 0.5, now);
+
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(680, now);
+
+          noteGain.gain.setValueAtTime(0.0001, now);
+          noteGain.gain.linearRampToValueAtTime(peakGain, now + 0.75);
+          noteGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          const subGain = audioCtx.createGain();
+          subGain.gain.setValueAtTime(0.25, now);
+
+          osc.connect(filter);
+          subOsc.connect(subGain);
+          subGain.connect(filter);
+          filter.connect(noteGain);
+          noteGain.connect(masterMusicGain);
+
+          osc.start(now);
+          subOsc.start(now);
+          osc.stop(now + duration + 0.1);
+          subOsc.stop(now + duration + 0.1);
+        } catch (e) {}
+      }
+
+      // Start calm, low-volume Tanpura drone & meditative Raga Mohanam phrases
+      function startDevotionalMusic() {
+        if (!soundEnabled || isMusicPlaying) return;
+        try {
+          ensureAudioContext();
+          isMusicPlaying = true;
+          const now = audioCtx.currentTime;
+
+          masterMusicGain = audioCtx.createGain();
+          masterMusicGain.gain.setValueAtTime(0.0001, now);
+          masterMusicGain.gain.linearRampToValueAtTime(0.55, now + 2.5);
+          masterMusicGain.connect(audioCtx.destination);
+
+          // Warm low-pass filter for soothing Tanpura shruti drone (Sa - Pa - Sa)
+          const droneFilter = audioCtx.createBiquadFilter();
+          droneFilter.type = 'lowpass';
+          droneFilter.frequency.setValueAtTime(340, now);
+          droneFilter.connect(masterMusicGain);
+
+          const droneFreqs = [
+            { freq: 130.81, gain: 0.045 }, // Lower Sa (C3)
+            { freq: 196.00, gain: 0.032 }, // Pa (G3)
+            { freq: 261.63, gain: 0.025 }  // Middle Sa (C4)
+          ];
+
+          tanpuraNodes = droneFreqs.map((d) => {
+            const osc = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(d.freq, now);
+            g.gain.setValueAtTime(d.gain, now);
+            osc.connect(g);
+            g.connect(droneFilter);
+            osc.start(now);
+            return { osc, g };
+          });
+
+          // Meditative Raga Mohanam (Sa Ri2 Ga3 Pa Dha2 Sa') slow devotional phrases
+          const scale = {
+            PaLow: 196.00,
+            DhaLow: 220.00,
+            Sa: 261.63,
+            Ri: 293.66,
+            Ga: 329.63,
+            Pa: 392.00,
+            Dha: 440.00,
+            SaHigh: 523.25
+          };
+
+          const phraseSequence = [
+            scale.Sa, scale.Ri, scale.Ga, scale.Pa,
+            scale.Ga, scale.Ri, scale.Sa, scale.DhaLow,
+            scale.Sa, scale.Ga, scale.Pa, scale.Dha,
+            scale.SaHigh, scale.Dha, scale.Pa, scale.Ga,
+            scale.Ri, scale.Sa
+          ];
+
+          let noteIdx = 0;
+          playCalmDevotionalNote(phraseSequence[0], 3.8, 0.042);
+          noteIdx = 1;
+
+          melodyTimer = setInterval(() => {
+            if (!isMusicPlaying || !soundEnabled) return;
+            const freq = phraseSequence[noteIdx % phraseSequence.length];
+            playCalmDevotionalNote(freq, 3.6, 0.04);
+            noteIdx++;
+          }, 2400);
+        } catch (e) {}
+      }
+
+      function stopAllMusic() {
+        isMusicPlaying = false;
+        if (melodyTimer) {
+          clearInterval(melodyTimer);
+          melodyTimer = null;
+        }
+        if (audioCtx && masterMusicGain) {
+          try {
+            const now = audioCtx.currentTime;
+            masterMusicGain.gain.cancelScheduledValues(now);
+            masterMusicGain.gain.setValueAtTime(masterMusicGain.gain.value || 0.01, now);
+            masterMusicGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.8);
+          } catch (e) {}
+        }
+        setTimeout(() => {
+          tanpuraNodes.forEach(({ osc }) => {
+            try {
+              osc.stop();
+              osc.disconnect();
+            } catch (e) {}
+          });
+          tanpuraNodes = [];
+        }, 850);
+      }
+
+      // Soft chime for each revealed section
+      function playSoftStepChime() {
+        if (!soundEnabled || !audioCtx) return;
+        try {
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(783.99, now); // G5
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.035, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.9);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.95);
+        } catch (e) {}
+      }
+
+      soundToggleBtn.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        soundIcon.textContent = soundEnabled ? '🔔' : '🔕';
+        soundLabel.textContent = soundEnabled ? 'Sound On' : 'Muted';
+        if (soundEnabled) {
+          playTempleBellChime();
+          if (doorsOpened) {
+            startDevotionalMusic();
+          }
+        } else {
+          stopAllMusic();
+        }
+      });
+
+      // =========================================================
+      // 2. SEQUENTIAL REVEAL OF INVITATION DETAILS (ONE BY ONE)
+      // =========================================================
+      function revealStep(stepNum) {
+        if (stepNum < 1 || stepNum > totalSteps) return;
+        const el = document.getElementById(`step-${stepNum}`);
+        if (el && !el.classList.contains('revealed')) {
+          el.classList.add('revealed');
+          currentStep = stepNum;
+          stepCounter.textContent = currentStep;
+          if (stepNum > 1) {
+            playSoftStepChime();
+          }
+        }
+        if (currentStep >= totalSteps) {
+          stepControlsBar.classList.add('hidden');
+          if (revealTimer) clearInterval(revealTimer);
+        }
+      }
+
+      function startSequentialReveal() {
+        // Reset all steps
+        for (let i = 1; i <= totalSteps; i++) {
+          const el = document.getElementById(`step-${i}`);
+          if (el) el.classList.remove('revealed');
+        }
+        currentStep = 0;
+        stepCounter.textContent = '1';
+        stepControlsBar.classList.remove('hidden');
+
+        if (revealTimer) clearInterval(revealTimer);
+
+        // Reveal Step 1 as doors swing open
+        setTimeout(() => {
+          revealStep(1);
+          // Automatically reveal remaining details one by one smoothly
+          revealTimer = setInterval(() => {
+            if (currentStep < totalSteps) {
+              revealStep(currentStep + 1);
+            } else {
+              clearInterval(revealTimer);
+            }
+          }, 1350);
+        }, 750);
+      }
+
+      revealNextBtn.addEventListener('click', () => {
+        if (currentStep < totalSteps) {
+          revealStep(currentStep + 1);
+        }
+      });
+
+      // =========================================================
+      // 3. TEMPLE DOORS OPENING & REPLAY LOGIC
+      // =========================================================
+      function openTempleDoors() {
+        if (doorsOpened) return;
+        doorsOpened = true;
+
+        // Ring bells visually & acoustically
+        leftBell.classList.add('bell-ringing');
+        rightBell.classList.add('bell-ringing');
+        playTempleBellChime();
+        setTimeout(playTempleBellChime, 650);
+
+        // Begin sacred background song right as the doors swing open
+        setTimeout(() => {
+          if (doorsOpened && soundEnabled) {
+            startDevotionalMusic();
+          }
+        }, 900);
+
+        // Trigger 3D swing open
+        doorOverlay.classList.add('opening');
+
+        // Start flower petals shower
+        burstPetals(55);
+
+        // Start sequential reveal of inner content
+        startSequentialReveal();
+
+        // Fade out overlay completely after doors swing open
+        setTimeout(() => {
+          doorOverlay.classList.add('opened');
+          replayDoorBtn.classList.remove('hidden');
+          replayDoorBtn.classList.add('flex');
+        }, 1850);
+      }
+
+      function resetTempleDoors() {
+        doorsOpened = false;
+        stopAllMusic();
+        if (revealTimer) clearInterval(revealTimer);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        leftBell.classList.remove('bell-ringing');
+        rightBell.classList.remove('bell-ringing');
+
+        doorOverlay.classList.remove('opened');
+        // Force reflow before removing 'opening' so doors close smoothly
+        void doorOverlay.offsetWidth;
+        doorOverlay.classList.remove('opening');
+
+        replayDoorBtn.classList.add('hidden');
+        replayDoorBtn.classList.remove('flex');
+      }
+
+      doorOverlay.addEventListener('click', openTempleDoors);
+      doorCenterEmblem.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openTempleDoors();
+        }
+      });
+      replayDoorBtn.addEventListener('click', resetTempleDoors);
+
+      // =========================================================
+      // 4. FALLING MARIGOLD & JASMINE PETALS ANIMATION
+      // =========================================================
+      const canvas = document.getElementById('petals-canvas');
+      const ctx = canvas.getContext('2d');
+      let petals = [];
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      const petalColors = [
+        '#ff9800', // Marigold Orange
+        '#ffb300', // Golden Yellow
+        '#e53935', // Hibiscus Crimson
+        '#fff9e6', // Jasmine Cream
+        '#ffd54f'  // Saffron Gold
+      ];
+
+      function createPetal(burst = false) {
+        return {
+          x: Math.random() * canvas.width,
+          y: burst ? -20 - Math.random() * 140 : -20,
+          size: 5 + Math.random() * 6,
+          speedY: (burst ? 1.8 : 1.0) + Math.random() * 1.6,
+          speedX: (Math.random() - 0.5) * 1.4,
+          rotation: Math.random() * Math.PI * 2,
+          rotationSpeed: (Math.random() - 0.5) * 0.06,
+          color: petalColors[Math.floor(Math.random() * petalColors.length)],
+          swayOffset: Math.random() * Math.PI * 2
+        };
+      }
+
+      function burstPetals(count) {
+        for (let i = 0; i < count; i++) {
+          petals.push(createPetal(true));
+        }
+      }
+
+      // Gentle ambient petals drifting down occasionally
+      setInterval(() => {
+        if (doorsOpened && petals.length < 30) {
+          petals.push(createPetal(false));
+        }
+      }, 650);
+
+      function animatePetals() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        for (let i = petals.length - 1; i >= 0; i--) {
+          const p = petals[i];
+          p.y += p.speedY;
+          p.x += p.speedX + Math.sin(p.y * 0.02 + p.swayOffset) * 0.6;
+          p.rotation += p.rotationSpeed;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rotation);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+
+          if (p.y > canvas.height + 30) {
+            petals.splice(i, 1);
+          }
+        }
+
+        requestAnimationFrame(animatePetals);
+      }
+
+      window.addEventListener('load', () => {
+        animatePetals();
+      });
+
+      // =========================================================
+      // 5. DYNAMIC UPI QR CODE GENERATOR & CUSTOMIZER
+      // =========================================================
+      const qrCanvasContainer = document.getElementById('qrcode-canvas');
+      const customQrImg = document.getElementById('custom-qr-img');
+      const upiIdText = document.getElementById('upi-id-text');
+      const copyUpiBtn = document.getElementById('copy-upi-btn');
+      const copyFeedback = document.getElementById('copy-feedback');
+      const toggleUpiEditorBtn = document.getElementById('toggle-upi-editor-btn');
+      const upiEditorPanel = document.getElementById('upi-editor-panel');
+      const upiInput = document.getElementById('upi-input');
+      const updateUpiBtn = document.getElementById('update-upi-btn');
+      const qrFileUpload = document.getElementById('qr-file-upload');
+
+      function generateUpiQr(upiId) {
+        if (!qrCanvasContainer) return;
+        qrCanvasContainer.innerHTML = '';
+        customQrImg.classList.add('hidden');
+        qrCanvasContainer.classList.remove('hidden');
+
+        const cleanUpi = (upiId || 'annadhanam.tvm@upi').trim();
+        upiIdText.textContent = cleanUpi;
+        const upiUri = `upi://pay?pa=${encodeURIComponent(cleanUpi)}&pn=${encodeURIComponent('Annamalaiyar Thiruvoodal Annadhanam')}&cu=INR`;
+
+        if (typeof QRCode !== 'undefined') {
+          new QRCode(qrCanvasContainer, {
+            text: upiUri,
+            width: 176,
+            height: 176,
+            colorDark: '#3b080a',
+            colorLight: '#ffffff',
+            correctLevel: QRCode.CorrectLevel.H
+          });
+        }
+      }
+
+      // Initialize default UPI QR code
+      generateUpiQr('annadhanam.tvm@upi');
+
+      // Copy UPI ID to Clipboard (using textarea fallback for iFrame safety)
+      copyUpiBtn.addEventListener('click', () => {
+        const textToCopy = upiIdText.textContent.trim();
+        const tempTextarea = document.createElement('textarea');
+        tempTextarea.value = textToCopy;
+        tempTextarea.style.position = 'fixed';
+        tempTextarea.style.opacity = '0';
+        document.body.appendChild(tempTextarea);
+        tempTextarea.select();
+        try {
+          document.execCommand('copy');
+          copyFeedback.textContent = '✓ UPI ID copied to clipboard!';
+        } catch (err) {
+          copyFeedback.textContent = 'UPI ID: ' + textToCopy;
+        }
+        document.body.removeChild(tempTextarea);
+        setTimeout(() => {
+          copyFeedback.textContent = '';
+        }, 3000);
+      });
+
+      // Toggle Organizer UPI Customization Panel
+      toggleUpiEditorBtn.addEventListener('click', () => {
+        upiEditorPanel.classList.toggle('hidden');
+      });
+
+      // Update QR Code with custom UPI ID
+      updateUpiBtn.addEventListener('click', () => {
+        const newUpi = upiInput.value.trim();
+        if (newUpi) {
+          generateUpiQr(newUpi);
+          copyFeedback.textContent = '✓ QR Scanner updated!';
+          setTimeout(() => {
+            copyFeedback.textContent = '';
+          }, 2500);
+        }
+      });
+
+      // Upload custom QR image
+      qrFileUpload.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (evt) {
+          customQrImg.src = evt.target.result;
+          qrCanvasContainer.classList.add('hidden');
+          customQrImg.classList.remove('hidden');
+          copyFeedback.textContent = '✓ Custom QR image loaded!';
+          setTimeout(() => {
+            copyFeedback.textContent = '';
+          }, 2500);
+        };
+        reader.readAsDataURL(file);
+      });
+
+      // =========================================================
+      // 6. DOWNLOAD .ICS CALENDAR REMINDER
+      // =========================================================
+      const addCalendarBtn = document.getElementById('add-calendar-btn');
+      addCalendarBtn.addEventListener('click', () => {
+        const icsContent = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Annamalaiyar Thiruvoodal Annadhanam//EN',
+          'BEGIN:VEVENT',
+          'DTSTART:20270115T060000Z',
+          'DTEND:20270115T120000Z',
+          'SUMMARY:Annamalaiyar Thiruvoodal Annadhanam',
+          'LOCATION:Sadhu Sanyasi Mutt, Thiruvannamalai',
+          'DESCRIPTION:On the occasion of the Thiruvoodal festival of Arulmigu Annamalaiyar of Thiruvannamalai, join us for the sacred Annadhanam.',
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('\r\n');
+
+        const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = 'Annamalaiyar-Thiruvoodal-Annadhanam-2027.ics';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      });
+    })();
+  </script>
+</body>
+</html>
